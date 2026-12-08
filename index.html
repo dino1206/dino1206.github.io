@@ -1,143 +1,687 @@
 <!DOCTYPE html>
-<html lang="en-US" dir="ltr">
-
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="shortcut icon" href="https://c.s-microsoft.com/favicon.ico?v2" />
-    <link rel="manifest" href="/manifest.json">
-    <title>Temperature converter</title>
-    <link rel="stylesheet" href="converter.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POETLION｜在字詞與程式之間，打造溫柔又實用的應用程式</title>
+  <meta name="description" content="POETLION 官方開發人員網站。收錄 Google Play Android 應用程式、免安裝線上圖片與 LINE 貼圖工具箱、互動學習教材，以及獅人賴恩原創貼圖。">
+  <link rel="icon" type="image/png" href="icon512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-soft: #f3f1ec;
+      --ink: #18181b;
+      --muted: #52525b;
+      --subtle: #71717a;
+      --line: #e4e2dc;
+      --teal: #0f766e;
+      --teal-dark: #115e59;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --radius: 14px;
+      --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.04), 0 4px 16px rgba(24, 24, 27, 0.04);
+      --shadow-md: 0 12px 32px rgba(24, 24, 27, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 249, 246, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: "Noto Serif TC", serif;
+      font-size: 0.95rem;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover { color: var(--teal); }
+
+    .nav-cta {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff !important;
+      font-weight: 700 !important;
+      font-size: 0.85rem;
+    }
+
+    .nav-cta:hover { background: var(--teal); }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 64px;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(800px 360px at 85% 0%, rgba(15, 118, 110, 0.08), transparent 60%),
+        radial-gradient(600px 320px at 10% 100%, rgba(180, 83, 9, 0.06), transparent 60%);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--teal);
+      background: var(--teal-soft);
+      border: 1px solid rgba(15, 118, 110, 0.18);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(2.1rem, 4.8vw, 3.5rem);
+      line-height: 1.2;
+      font-weight: 900;
+      margin: 0 0 18px;
+      letter-spacing: -0.01em;
+      max-width: 780px;
+    }
+
+    .hero-desc {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 0 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    section:last-of-type { border-bottom: 0; }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin: 0 0 6px;
+    }
+
+    .section-head h2 {
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin: 0;
+    }
+
+    /* Google Play Apps Grid */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(15, 118, 110, 0.35);
+    }
+
+    .app-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .app-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      flex-shrink: 0;
+    }
+
+    .app-title {
+      margin: 0 0 4px;
+      font-size: 1.12rem;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .app-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--amber);
+      background: var(--amber-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .app-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.72;
+      flex: 1;
+    }
+
+    .app-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--surface-soft);
+    }
+
+    .play-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: background 0.18s ease;
+    }
+
+    .play-link:hover { background: var(--teal); }
+
+    .privacy-link {
+      font-size: 0.8rem;
+      color: var(--subtle);
+      text-decoration: none;
+    }
+
+    .privacy-link:hover {
+      color: var(--teal);
+      text-decoration: underline;
+    }
+
+    /* Web Tools Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--teal);
+      box-shadow: var(--shadow-md);
+    }
+
+    .tool-card.featured {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 68%);
+      border-color: rgba(15, 118, 110, 0.3);
+    }
+
+    .tool-meta {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--teal);
+      letter-spacing: 0.06em;
+    }
+
+    .tool-card h3 {
+      margin: 4px 0 8px;
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    .tool-card p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    .tool-go {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--teal);
+    }
+
+    /* Ecosystem / Links */
+    .eco-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .eco-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .eco-card:hover {
+      border-color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    .eco-card strong {
+      font-size: 1rem;
+      font-weight: 900;
+    }
+
+    .eco-card span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0 52px;
+      background: var(--surface-soft);
+      border-top: 1px solid var(--line);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--teal);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .apps-grid { grid-template-columns: 1fr; }
+      .tools-grid { grid-template-columns: 1fr; }
+      .tool-card.featured { grid-column: span 1; }
+      .eco-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { padding: 52px 0 44px; }
+      section { padding: 48px 0; }
+    }
+  </style>
 </head>
-
 <body>
-    v8
-    <form id="converter">
-        <label for="input-temp">temperature</label>
-        <input type="text" id="input-temp" name="input-temp" value="20" />
-        <label for="input-unit">from</label>
-        <select id="input-unit" name="input-unit">
-            <option value="c" selected>Celsius</option>
-            <option value="f">Fahrenheit</option>
-            <option value="k">Kelvin</option>
-        </select>
-        <label for="output-unit">to</label>
-        <select id="output-unit" name="output-unit">
-            <option value="c">Celsius</option>
-            <option value="f" selected>Fahrenheit</option>
-            <option value="k">Kelvin</option>
-        </select>
-        <output name="output-temp" id="output-temp" for="input-temp input-unit output-unit">68 F</output>
-    </form>
-    <script src="converter.js"></script>
 
-    <script>
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('./sw.js')
-                .then(reg => {
-                    subscribeUser(reg);
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark">獅</span>
+        <span>POETLION</span>
+      </a>
+      <nav class="nav-links" aria-label="主導覽">
+        <a href="#apps">Android 應用程式</a>
+        <a href="#web-tools">線上工具與教材</a>
+        <a href="#creator">創作與社群</a>
+        <a class="nav-cta" href="https://play.google.com/store/apps/dev?id=8317461352351345947&hl=zh_TW" target="_blank" rel="noopener">Google Play 專頁</a>
+      </nav>
+    </div>
+  </header>
 
-                    if ('Notification' in window) {
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <span class="hero-eyebrow">POETLION STUDIO ・ INDEPENDENT DEVELOPER</span>
+        <h1>在字詞與程式之間，<br>打造溫柔又實用的應用程式</h1>
+        <p class="hero-desc">
+          這裡是 <strong>POETLION（獅人賴恩）</strong> 的官方開發者基地。整合 Google Play 上架的極簡 Android 工具、純瀏覽器免安裝的圖片與互動教學網頁，以及原創 LINE 貼圖作品。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/dev?id=8317461352351345947&hl=zh_TW" target="_blank" rel="noopener">
+            前往 Google Play 開發人員專頁 ↗
+          </a>
+          <a class="btn btn-secondary" href="#web-tools">
+            探索免費線上工具
+          </a>
+        </div>
+      </div>
+    </div>
 
-                        Notification.requestPermission(function (status) {
-                            console.log('Notification permission status:', status);
-                            displayNotification();
-                        });
-                    }
+    <section id="apps">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-label">GOOGLE PLAY APPS</p>
+            <h2>Android 精選應用程式</h2>
+          </div>
+          <p class="section-sub">與 Google Play 開發人員專頁同步收錄</p>
+        </div>
 
-                    console.log('[Service Worker] register end');
-                }).catch(error => {
+        <div class="apps-grid">
+          <article class="app-card">
+            <div class="app-head">
+              <img class="app-icon" src="https://play-lh.googleusercontent.com/nJTtijGzjB-KtXErcKGVvh6KMchsogmw8S5VmVPOY6SFb7cwAh59fEe4dePoCQbIdgwfnUjmtCk-qrlyOUkjfA" alt="Good Baby Stickers 圖示" loading="lazy">
+              <div>
+                <h3 class="app-title">Good Baby Stickers</h3>
+                <span class="app-tag">親子育兒・正向鼓勵</span>
+              </div>
+            </div>
+            <p class="app-desc">
+              人氣前作〈乖寶寶貼紙〉全面升級！蒐集可愛 3D 貼紙與中英日語音鼓勵，給孩子即時正向回饋，培養好習慣與自信，是父母貼心育兒助手。
+            </p>
+            <div class="app-footer">
+              <a class="play-link" href="https://play.google.com/store/apps/details?id=com.antigravity.goodbabysticker&hl=zh_TW" target="_blank" rel="noopener">Google Play 下載 ↗</a>
+              <a class="privacy-link" href="https://dino1206.github.io/poetlion/good_baby_privacy.html" target="_blank" rel="noopener">隱私權政策</a>
+            </div>
+          </article>
 
-                });
-        }
+          <article class="app-card">
+            <div class="app-head">
+              <img class="app-icon" src="https://play-lh.googleusercontent.com/xk7hv7mbmheLtVEFz8HB8fH3-UzXlI1ks1_itGmaqIGK9ufupCXjYiAB7axyFfV9AHZ1n2XEf5kgeWMbYsQE6w" alt="N3-vocab 圖示" loading="lazy">
+              <div>
+                <h3 class="app-title">N3-vocab</h3>
+                <span class="app-tag">日語檢定・3700+ 單字</span>
+              </div>
+            </div>
+            <p class="app-desc">
+              極簡日語 N3 單字卡！收錄 3700+ 核心詞彙，採 Unit 闖關制輕鬆記憶。支援自動發音、背景播放與深色模式，通勤、自學、備考必備神器。
+            </p>
+            <div class="app-footer">
+              <a class="play-link" href="https://play.google.com/store/apps/details?id=com.poetlion.n3vocab&hl=zh_TW" target="_blank" rel="noopener">Google Play 下載 ↗</a>
+              <a class="privacy-link" href="https://dino1206.github.io/poetlion/poetlion_vocab.html" target="_blank" rel="noopener">隱私權政策</a>
+            </div>
+          </article>
 
-        const applicationServerPublicKey = `BMGvyOqVa3XhFjTBSd4CLc-vHc6W-CO51uW7Na9kt0R9WU3hmbQ7SaKHgTBcYgzIh5yi41jkk7vGrr_t7hycaFw`;
+          <article class="app-card">
+            <div class="app-head">
+              <img class="app-icon" src="https://play-lh.googleusercontent.com/9eQ2OfX7uNgi5SS-myrBTjsEriVWvqNJUwR6mNdo3F8Z4_f0FbJ1tRjiNXlD_trqY2I-2Owh9ZR908W5VoCO" alt="一鍵發 Just Nav Widget 圖示" loading="lazy">
+              <div>
+                <h3 class="app-title">一鍵發 Just Nav Widget</h3>
+                <span class="app-tag">桌面小工具・一鍵導航</span>
+              </div>
+            </div>
+            <p class="app-desc">
+              極簡桌面導航捷徑！設定常用地點（家、公司）或搜尋（加油站、咖啡廳），點擊小工具一鍵開啟 Google Maps 導航。透明極簡設計，完美融入手機桌布。
+            </p>
+            <div class="app-footer">
+              <a class="play-link" href="https://play.google.com/store/apps/details?id=com.quicknav.widget&hl=zh_TW" target="_blank" rel="noopener">Google Play 下載 ↗</a>
+              <a class="privacy-link" href="https://dino1206.github.io/poetlion/just_nav_privacy.html" target="_blank" rel="noopener">隱私權政策</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        function urlB64ToUint8Array(base64String) {
-            const padding = '='.repeat((4 - base64String.length % 4) % 4);
-            const base64 = (base64String + padding)
-                .replace(/\-/g, '+')
-                .replace(/_/g, '/');
+    <section id="web-tools">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-label">WEB TOOLS &amp; INTERACTIVE LAB</p>
+            <h2>免安裝線上工具與互動教材</h2>
+          </div>
+          <p class="section-sub">打開瀏覽器即用，不需下載安裝</p>
+        </div>
 
-            const rawData = window.atob(base64);
-            const outputArray = new Uint8Array(rawData.length);
+        <div class="tools-grid">
+          <a class="tool-card featured" href="https://dino1206.github.io/line/line_sticker_helper.html">
+            <div>
+              <div class="tool-meta">IMAGE TOOLBOX ・ 主力工具</div>
+              <h3>圖片工具箱（LINE 貼圖製作四合一）</h3>
+              <p>集合「縮放與壓縮」、「圖層編輯」、「LINE 貼圖規格調整」與「批次切圖」於單一頁面，所有運算皆在本機瀏覽器完成，兼顧效率與隱私。</p>
+            </div>
+            <span class="tool-go">立即開啟圖片工具箱 →</span>
+          </a>
 
-            for (let i = 0; i < rawData.length; ++i) {
-                outputArray[i] = rawData.charCodeAt(i);
-            }
-            return outputArray;
-        }
+          <a class="tool-card" href="https://dino1206.github.io/line/">
+            <div>
+              <div class="tool-meta">INTERACTIVE LESSONS</div>
+              <h3>互動學習網頁入口（8 套教材）</h3>
+              <p>涵蓋月相盈虧、等高線剖面、凸透鏡與光學實驗、經緯度時差、正負數數線與單字騎士團等互動教學模擬器。</p>
+            </div>
+            <span class="tool-go">進入互動學習入口 →</span>
+          </a>
 
-        function subscribeUser(swRegistration) {
-            const applicationServerKey = urlB64ToUint8Array(applicationServerPublicKey);
-            swRegistration.pushManager.subscribe({
-                userVisibleOnly: true,
-                applicationServerKey: applicationServerKey
-            })
-                .then(subscription => {
-                    console.log('User is subscribed');
-                    console.log(JSON.stringify(subscription));
-                })
-                .catch(err => {
-                    console.log('Failed to subscribe the user: ', err);
-                });
-        }
+          <a class="tool-card" href="https://dino1206.github.io/p2p-chat/">
+            <div>
+              <div class="tool-meta">WEBRTC P2P</div>
+              <h3>P2P 即時視訊與文字聊天</h3>
+              <p>免註冊、點對點連線的輕量瀏覽器視訊與文字溝通工具，開啟網頁即可快速連線。</p>
+            </div>
+            <span class="tool-go">開啟 P2P 聊天室 →</span>
+          </a>
 
+          <a class="tool-card" href="https://dino1206.github.io/line/tools/apng.html">
+            <div>
+              <div class="tool-meta">STICKER ANIMATION</div>
+              <h3>LINE 動態貼圖 / GIF 產生器</h3>
+              <p>快速將多張影格合成符合 LINE Creators Market 規格的透明 APNG 或 GIF 動態圖片。</p>
+            </div>
+            <span class="tool-go">開啟動態貼圖產生器 →</span>
+          </a>
 
+          <a class="tool-card" href="https://dino1206.github.io/line/tools/rmbg.html">
+            <div>
+              <div class="tool-meta">BACKGROUND REMOVAL</div>
+              <h3>智慧去背小幫手</h3>
+              <p>快速移除圖片純色背景並輸出乾淨透明 PNG，適合貼圖與素材前處理。</p>
+            </div>
+            <span class="tool-go">開啟去背小幫手 →</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
-        function displayNotification() {
-            if (Notification.permission == 'granted') {
-                navigator.serviceWorker.getRegistration().then(reg => {
-                    var options = {
-                        icon: './assets/images/android_048.png',
-                        body: '歡迎加入 Angular 社群',
-                        image: 'https://augt-forum-upload.s3-ap-southeast-1.amazonaws.com/original/1X/6b3cd55281b7bedea101dc36a6ef24034806390b.png',
-                        data: {
-                            link: 'https://www.itc.ntnu.edu.tw/'
-                        }
-                    };
-                    reg.showNotification('Angular User Group Taiwan', options);
-                    console.log('displayNotification');
+    <section id="creator">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-label">CREATOR ECOSYSTEM</p>
+            <h2>創作與社群連結</h2>
+          </div>
+          <p class="section-sub">程式開發之外的貼圖創作與技術隨筆</p>
+        </div>
 
-                });
-            }
-        }
+        <div class="eco-grid">
+          <a class="eco-card" href="https://store.line.me/stickershop/author/61922/zh-Hant" target="_blank" rel="noopener">
+            <strong>🦁 LINE 原創貼圖小舖</strong>
+            <span>收藏「獅人賴恩」全系列原創貼圖與職場生活角色。</span>
+          </a>
+          <a class="eco-card" href="https://www.facebook.com/poetlion2015/" target="_blank" rel="noopener">
+            <strong>📘 獅人賴恩 Facebook 粉絲專頁</strong>
+            <span>分享平淡生活中的美好事物、創作靈感與工具更新。</span>
+          </a>
+          <a class="eco-card" href="https://poetlion2025.blogspot.com/" target="_blank" rel="noopener">
+            <strong>✍️ POETLION 技術部落格</strong>
+            <span>Way to Programming — 開發心得、實作教學與工具推薦。</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-
-
-    </script>
-
-    <div id="ip-address">正在获取IP地址...</div>
-    <script>
-        // 1. 发送请求到IPify API获取用户IP地址
-        fetch('https://api.ipify.org?format=json')
-            .then(response => {
-                // 2. 将响应转换为JSON格式
-                return response.json();
-            })
-            .then(data => {
-                // 3. 获取JSON数据中的IP地址
-                const ipAddress = data.ip;
-
-                // 4. 在页面上显示IP地址
-                const ipDisplayElement = document.getElementById('ip-address');
-                ipDisplayElement.textContent = `您的IP地址是：${ipAddress}`;
-            })
-            .catch(error => {
-                // 5. 处理错误情况
-                console.error('获取IP地址时发生错误：', error);
-                const ipDisplayElement = document.getElementById('ip-address');
-                ipDisplayElement.textContent = '无法获取您的IP地址';
-            });
-    </script>
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <strong>© POETLION</strong> ・ 聯絡信箱：<a href="mailto:dino1206+play@gmail.com">dino1206+play@gmail.com</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://dino1206.github.io/poetlion/good_baby_privacy.html" target="_blank" rel="noopener">Good Baby 隱私權</a>
+        <a href="https://dino1206.github.io/poetlion/poetlion_vocab.html" target="_blank" rel="noopener">單字卡隱私權</a>
+        <a href="https://dino1206.github.io/poetlion/just_nav_privacy.html" target="_blank" rel="noopener">一鍵發隱私權</a>
+        <a href="https://dino1206.github.io/poetlion/fast_text_copier_privacy.html" target="_blank" rel="noopener">Fast Text Copier 隱私權</a>
+      </div>
+    </div>
+  </footer>
 
 </body>
-
-
-
 </html>
-
-
-
-
-</body>
